@@ -1,56 +1,44 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sobre m&iacute; | Margarita Herrera</title>
   <meta name="description" content="Conoce m&aacute;s sobre Margarita Herrera, ilustradora y animadora 2D/3D de M&aacute;laga">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <nav class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo">marmewlade</a>
+      <a href="index.html" class="nav-logo">Margarita Herrera</a>
       <ul class="nav-links">
-        <li><a href="index.html">Trabajos</a></li>
+        <li><a href="trabajos.html">Trabajos</a></li>
         <li><a href="sobre-mi.html" class="active">Sobre m&iacute;</a></li>
         <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="42.html">C&oacute;digo</a></li>
       </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">DARK</button>
     </div>
   </nav>
 
-  <header class="page-header">
-    <h1 class="page-title">Sobre m&iacute;</h1>
-  </header>
+  <div class="about-intro">
+    <div class="about-intro-image">
+      <img src="images/sobremi.jpg" alt="Margarita Herrera" loading="lazy">
+    </div>
+    <div class="about-intro-text">
+      <h1 class="about-intro-title">Sobre M&iacute;</h1>
+      <p>&iexcl;Hola! Me llamo <strong>Margarita Herrera</strong>, aunque uso el pseud&oacute;nimo <strong>Margot</strong> para presentar mi trabajo en redes. Soy una artista espa&ntilde;ola de C&oacute;rdoba aunque vivo en M&aacute;laga, apasionada de la animaci&oacute;n, el arte conceptual y el desarrollo de videojuegos.</p>
+      <p>Desde peque&ntilde;a soy amante de la animaci&oacute;n, y muy aficionada a dibujar c&oacute;mics y crear mis propias historias. Con el tiempo, tambi&eacute;n me interes&eacute; por el mundo de los videojuegos y su desarrollo.</p>
+      <p>Actualmente compagino mi trabajo art&iacute;stico con estudios en <strong>Inform&aacute;tica</strong> en 42 Málaga.</p>
+    </div>
+  </div>
 
   <section class="about-page">
-    <div class="about-layout">
-      <div class="about-photo">
-        <img src="images/profile.jpg" alt="Margarita Herrera" loading="lazy">
-      </div>
-      <div class="about-content">
-        <p class="about-text-lg">
-          &iexcl;Hola! Me llamo <strong>Margarita Herrera</strong>, aunque uso el pseud&oacute;nimo <strong>Margot</strong> para presentar mi trabajo en redes. Soy una artista espa&ntilde;ola de M&aacute;laga, apasionada de la animaci&oacute;n, el arte conceptual y el desarrollo de videojuegos.
-        </p>
-        <p>
-          Desde peque&ntilde;a soy amante de la animaci&oacute;n, y muy aficionada a dibujar c&oacute;mics y crear mis propias historias. Con el tiempo, tambi&eacute;n me interes&eacute; por el mundo de los videojuegos y su desarrollo, sintiendo especial inter&eacute;s por todo lo relacionado con el arte conceptual.
-        </p>
-        <p>
-          Estudi&eacute; un Grado Superior en Animaci&oacute;n 2D/3D, Desarrollo de Videojuegos y Entornos Interactivos, obteniendo una calificaci&oacute;n media de <strong>9'64</strong> y el Premio a la Excelencia Acad&eacute;mica a nivel regional. Adem&aacute;s, curs&eacute; un M&aacute;ster en Videojuegos y Realidad Virtual en Polo Digital, donde trabaj&eacute; con Unity, Unreal Engine 5 y desarrollo para VR.
-        </p>
-        <p>
-          Actualmente compagino mi trabajo art&iacute;stico con estudios universitarios en <strong>Inform&aacute;tica</strong>, con el objetivo de complementar mis conocimientos y poder desarrollar mis propios proyectos.
-        </p>
-        <p>
-          Tambi&eacute;n tengo el certificado B2 de ingl&eacute;s por Cambridge (nivel funcional C1) y he participado en el proyecto Erasmus VCIVT, impartiendo talleres en ingl&eacute;s a estudiantes alemanes y portugueses.
-        </p>
-      </div>
-    </div>
-
     <div class="about-details">
       <div class="detail-block">
         <h2 class="section-subtitle">Experiencia</h2>
@@ -113,6 +101,17 @@
       </div>
     </div>
 
+    <div class="coder-teaser">
+      <div class="coder-teaser-inner">
+        <img src="images/so_long_screenshot.png" alt="Boo, a Tale of Loss" loading="lazy">
+        <div>
+          <h3>42 Coder</h3>
+          <p>Estudiante de 42 School. 2D game developer con C, MiniLibX y algoritmos de pathfinding.</p>
+          <a href="42.html" class="coder-teaser-link">&rarr; Ver proyectos de c&oacute;digo</a>
+        </div>
+      </div>
+    </div>
+
     <div class="about-gallery">
       <img src="images/horror-lady-white.jpg" alt="The Lady in White" loading="lazy">
       <img src="images/bobby-char2.jpg" alt="Animation Project Bobby" loading="lazy">
@@ -120,6 +119,7 @@
     </div>
   </section>
 
+  <script src="js/script.js"></script>
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-social">
@@ -140,7 +140,6 @@
           Instagram
         </a>
       </div>
-      <span class="footer-brand">marmewlade</span>
     </div>
     <p class="footer-copy">&copy; 2026 Margarita Herrera</p>
   </footer>

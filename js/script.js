@@ -1,48 +1,28 @@
-const projectRows = [
-  { type: 'full', title: 'The Cat\'s Witch', image: 'images/cats-witch.jpg', url: 'https://www.behance.net/gallery/199805279/The-Cats-Witch' },
-  { type: 'triple', items: [
-    { title: 'Make me laugh, or ...', image: 'images/make-me-laugh.jpg', url: 'https://www.behance.net/gallery/192026725/Make-me-laugh-or-' },
-    { title: 'Akhad, the lost city', image: 'images/akhad.jpg', url: 'https://www.behance.net/gallery/192023315/Game-Project-Akhad-the-lost-city' },
-    { title: 'Healthy Recipes', image: 'images/healthy-recipes.jpg', url: 'https://www.behance.net/gallery/192026385/Interactive-Book-Healthy-Recipes' }
-  ]},
-  { type: 'full', title: 'Interactive Book: Horror Stories', image: 'images/horror-stories.jpg', url: 'https://www.behance.net/gallery/192024227/Interactive-Book-Horror-Stories' },
-  { type: 'triple', items: [
-    { title: 'Funny Jokes', image: 'images/funny-jokes.jpg', url: 'https://www.behance.net/gallery/192023599/Interactive-Book-Funny-Jokes' },
-    { title: 'Dinosaurs', image: 'images/dinosaurs.jpg', url: 'https://www.behance.net/gallery/192024157/Interactive-Book-Dinosaurs-Type-Names' },
-    { title: 'Animation: Bobby', image: 'images/bobby.jpg', url: 'https://www.behance.net/gallery/192016851/Animation-Project-Bobby' }
-  ]},
-  { type: 'full', title: 'Game Project: Elysium', image: 'images/elysium.jpg', url: 'https://www.behance.net/gallery/192023419/Game-Project-Elysium' }
+const projects = [
+  { title: "The Cat's Witch", image: 'images/cats-witch.jpg', url: 'https://www.behance.net/gallery/199805279/The-Cats-Witch', height: '640px' },
+  { title: 'Make me laugh, or ...', image: 'images/make-me-laugh.jpg', url: 'https://www.behance.net/gallery/192026725/Make-me-laugh-or-', height: '480px' },
+  { title: 'Akhad, the lost city', image: 'images/akhad.jpg', url: 'https://www.behance.net/gallery/192023315/Game-Project-Akhad-the-lost-city', height: '560px' },
+  { title: 'Healthy Recipes', image: 'images/healthy-recipes.jpg', url: 'https://www.behance.net/gallery/192026385/Interactive-Book-Healthy-Recipes', height: '440px' },
+  { title: 'Interactive Book: Horror Stories', image: 'images/horror-stories.jpg', url: 'https://www.behance.net/gallery/192024227/Interactive-Book-Horror-Stories', height: '620px' },
+  { title: 'Funny Jokes', image: 'images/funny-jokes.jpg', url: 'https://www.behance.net/gallery/192023599/Interactive-Book-Funny-Jokes', height: '460px' },
+  { title: 'Dinosaurs', image: 'images/dinosaurs.jpg', url: 'https://www.behance.net/gallery/192024157/Interactive-Book-Dinosaurs-Type-Names', height: '420px' },
+  { title: 'Animation: Bobby', image: 'images/bobby.jpg', url: 'https://www.behance.net/gallery/192016851/Animation-Project-Bobby', height: '520px' },
+  { title: 'Game Project: Elysium', image: 'images/elysium.jpg', url: 'https://www.behance.net/gallery/192023419/Game-Project-Elysium', height: '580px' }
 ];
 
 function renderProjects() {
   const grid = document.getElementById('projectGrid');
+  if (!grid) return;
   let html = '';
-  let delay = 0;
 
-  projectRows.forEach(row => {
-    if (row.type === 'full') {
-      html += `
-        <div class="project-card" style="transition-delay: ${delay}ms">
-          <a href="${row.url}" target="_blank" rel="noopener">
-            <img src="${row.image}" alt="${row.title}" loading="lazy">
-          </a>
-        </div>
-      `;
-      delay += 120;
-    } else if (row.type === 'triple') {
-      html += `<div class="project-row">`;
-      row.items.forEach(item => {
-        html += `
-          <div class="project-card" style="transition-delay: ${delay}ms">
-            <a href="${item.url}" target="_blank" rel="noopener">
-              <img src="${item.image}" alt="${item.title}" loading="lazy">
-            </a>
-          </div>
-        `;
-        delay += 80;
-      });
-      html += `</div>`;
-    }
+  projects.forEach((p, i) => {
+    html += `
+      <div class="project-card" style="--card-height: ${p.height}; transition-delay: ${i * 100}ms">
+        <a href="${p.url}" target="_blank" rel="noopener">
+          <img src="${p.image}" alt="${p.title}" loading="${i === 0 ? 'eager' : 'lazy'}">
+        </a>
+      </div>
+    `;
   });
 
   grid.innerHTML = html;
@@ -58,10 +38,40 @@ function revealOnScroll() {
     });
   }, { threshold: .08 });
 
-  document.querySelectorAll('.project-card').forEach(card => {
-    observer.observe(card);
+  document.querySelectorAll('.project-card, .fade-up, .fade-left, .fade-right').forEach(el => {
+    observer.observe(el);
   });
+}
+
+function setupThemeToggle() {
+  const toggle = document.getElementById('themeToggle');
+  if (!toggle) return;
+
+  const html = document.documentElement;
+  const stored = localStorage.getItem('theme');
+
+  if (stored) {
+    html.setAttribute('data-theme', stored);
+  } else {
+    html.setAttribute('data-theme', 'light');
+  }
+
+  updateToggleText();
+
+  toggle.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateToggleText();
+  });
+
+  function updateToggleText() {
+    const current = html.getAttribute('data-theme');
+    toggle.textContent = current === 'dark' ? 'LIGHT' : 'DARK';
+  }
 }
 
 renderProjects();
 revealOnScroll();
+setupThemeToggle();

@@ -1,36 +1,56 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Margarita Herrera | marmewlade</title>
-  <meta name="description" content="Portfolio de ilustración, animación y arte conceptual de Margarita Herrera">
+  <meta name="description" content="Portfolio de ilustraci&oacute;n, animaci&oacute;n y arte conceptual de Margarita Herrera">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <nav class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo">marmewlade</a>
+      <a href="index.html" class="nav-logo">Margarita Herrera</a>
       <ul class="nav-links">
-        <li><a href="index.html" class="active">Trabajos</a></li>
+        <li><a href="trabajos.html">Trabajos</a></li>
         <li><a href="sobre-mi.html">Sobre m&iacute;</a></li>
         <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="42.html">C&oacute;digo</a></li>
       </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">DARK</button>
     </div>
   </nav>
 
-  <header class="intro">
-    <h1 class="intro-name">Margarita Herrera</h1>
-    <p class="intro-title">Ilustradora &middot; Animadora 2D/3D &middot; Concept Artist</p>
-    <p class="intro-loc">M&aacute;laga, Espa&ntilde;a</p>
-  </header>
+  <section class="home-hero">
+    <div class="home-hero-inner">
+      <div class="home-hero-image">
+        <img src="images/akhad.jpg" alt="Margarita Herrera" loading="eager">
+      </div>
+      <div class="home-hero-text">
+        <h1 class="home-hero-title">Margarita Herrera</h1>
+        <p class="home-hero-subtitle">Ilustraci&oacute;n &middot; Animaci&oacute;n 2D/3D &middot; C&oacute;digo</p>
+      </div>
+    </div>
+  </section>
 
-  <section class="projects" id="work">
-    <div class="projects-inner" id="projectGrid"></div>
+  <section class="home-sections">
+    <a href="sobre-mi.html" class="home-section-card">
+      <img src="images/thumb-sobremi.svg" alt="Sobre m&iacute;">
+      <span>Sobre m&iacute;</span>
+    </a>
+    <a href="contacto.html" class="home-section-card">
+      <img src="images/thumb-contacto.svg" alt="Contacto">
+      <span>Contacto</span>
+    </a>
+    <a href="42.html" class="home-section-card">
+      <img src="images/thumb-codigo.svg" alt="C&oacute;digo">
+      <span>C&oacute;digo</span>
+    </a>
   </section>
 
   <footer class="footer">
@@ -53,7 +73,6 @@
           Instagram
         </a>
       </div>
-      <span class="footer-brand">marmewlade</span>
     </div>
     <p class="footer-copy">&copy; 2026 Margarita Herrera</p>
   </footer>

@@ -1,41 +1,36 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contacto | Margarita Herrera</title>
   <meta name="description" content="Contacta con Margarita Herrera para proyectos de ilustraci&oacute;n, animaci&oacute;n y arte conceptual">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <nav class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo">marmewlade</a>
+      <a href="index.html" class="nav-logo">Margarita Herrera</a>
       <ul class="nav-links">
-        <li><a href="index.html">Trabajos</a></li>
+        <li><a href="trabajos.html">Trabajos</a></li>
         <li><a href="sobre-mi.html">Sobre m&iacute;</a></li>
         <li><a href="contacto.html" class="active">Contacto</a></li>
+        <li><a href="42.html">C&oacute;digo</a></li>
       </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">DARK</button>
     </div>
   </nav>
 
-  <header class="page-header">
-    <h1 class="page-title">Contacto</h1>
-  </header>
-
-  <section class="contact-page">
-    <div class="contact-card">
-      <img src="images/profile.jpg" alt="Margarita Herrera" class="contact-photo" loading="lazy">
-      <p class="contact-intro">
-        Si eres una empresa, una marca o tienes un proyecto y quieres trabajar conmigo, no dudes en escribirme.
-      </p>
-      <p class="contact-availability">
-        Actualmente disponible para proyectos <strong>Freelance</strong> y <strong>Fulltime</strong>.
-      </p>
+  <div class="about-intro">
+    <div class="about-intro-text">
+      <h1 class="about-intro-title">Contacto</h1>
+      <p>Si eres una empresa, una marca o tienes un proyecto y quieres trabajar conmigo, no dudes en escribirme.</p>
+      <p class="contact-availability">$&nbsp;status: disponible para <strong>Freelance</strong> y <strong>Fulltime</strong></p>
       <a href="mailto:marmewlade@email.com" class="contact-email-link">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
         marmewlade@email.com
@@ -59,8 +54,12 @@
         </a>
       </div>
     </div>
-  </section>
+    <div class="about-intro-image">
+      <img src="images/contacto.jpg" alt="Margarita Herrera" loading="lazy">
+    </div>
+  </div>
 
+  <script src="js/script.js"></script>
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-social">
@@ -81,7 +80,6 @@
           Instagram
         </a>
       </div>
-      <span class="footer-brand">marmewlade</span>
     </div>
     <p class="footer-copy">&copy; 2026 Margarita Herrera</p>
   </footer>
